@@ -1,11 +1,9 @@
 import React from 'react';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import sampleProducts from './data/sample';
-import ProductTable from './components/ProductTable';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import ProductListPage from './pages/ProductListPage';
+import ProductFormPage from './pages/ProductFormPage';
 
 export default function App() {
-  const navigate = useNavigate();
-
   return (
     <>
       <header className="header">
@@ -14,25 +12,9 @@ export default function App() {
       <main className="container">
         <Routes>
           <Route path="/" element={<Navigate to="/products" replace />} />
-          <Route
-            path="/products"
-            element={
-              <div>
-                <div className="toolbar">
-                  <h1>Sản phẩm</h1>
-                  <button
-                    type="button"
-                    className="add-btn"
-                    data-testid="add-button"
-                    onClick={() => navigate('/products/new')}
-                  >
-                    Thêm sản phẩm
-                  </button>
-                </div>
-                <ProductTable products={sampleProducts} />
-              </div>
-            }
-          />
+          <Route path="/products" element={<ProductListPage />} />
+          <Route path="/products/new" element={<ProductFormPage />} />
+          <Route path="/products/:id/edit" element={<ProductFormPage />} />
         </Routes>
       </main>
     </>
