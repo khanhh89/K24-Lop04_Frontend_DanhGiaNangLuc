@@ -1,24 +1,40 @@
-// HOAN_THIEN: dựng bố cục trang và khai báo các route theo đề (Mục 4.1, 4.2, 4.3).
+import React from 'react';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import sampleProducts from './data/sample';
+import ProductTable from './components/ProductTable';
 
-import sampleData from "./data/sample";
-import ProductTable from "./components/ProductTable";
-
-// Xoá đoạn return bên dưới khi bắt đầu làm bài.
 export default function App() {
-    return (
-      <>
+  const navigate = useNavigate();
+
+  return (
+    <>
       <header className="header">
-        <strong>Booknest Admin</strong>
+        <strong>BookNest Admin</strong>
       </header>
-       <main className="container">
-        <div className="toolbar">
-          <h1>Sản phẩm</h1>
-          <button className='add-btn' data-testid="add-btn">
-            Thêm sản phẩm
-          </button>
-        </div>
-    <ProductTable products={sampleData} />
-    </main>
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Navigate to="/products" replace />} />
+          <Route
+            path="/products"
+            element={
+              <div>
+                <div className="toolbar">
+                  <h1>Sản phẩm</h1>
+                  <button
+                    type="button"
+                    className="add-btn"
+                    data-testid="add-button"
+                    onClick={() => navigate('/products/new')}
+                  >
+                    Thêm sản phẩm
+                  </button>
+                </div>
+                <ProductTable products={sampleProducts} />
+              </div>
+            }
+          />
+        </Routes>
+      </main>
     </>
-    );
+  );
 }
